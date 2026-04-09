@@ -13,7 +13,7 @@
 
   <!-- ===== HOME SCREEN ===== -->
   <div id="home-screen" class="screen active">
-    <div class="floating-icons">
+    <div class="floating-icons" aria-hidden="true">
       <span class="float-icon" style="--delay:0s; --x:10%; --y:20%">&lt;/&gt;</span>
       <span class="float-icon" style="--delay:1.5s; --x:80%; --y:15%">{ }</span>
       <span class="float-icon" style="--delay:3s; --x:15%; --y:70%">( )</span>
@@ -52,31 +52,31 @@
   <!-- ===== CATEGORY SCREEN ===== -->
   <div id="category-screen" class="screen">
     <div class="screen-header">
-      <button class="btn btn-back" onclick="game.showScreen('home-screen')">&#8592;</button>
+      <button class="btn btn-back" onclick="game.showScreen('home-screen')" aria-label="Go back to home">&#8592;</button>
       <h2>Choose Your Challenge</h2>
       <div class="header-spacer"></div>
     </div>
     <div class="category-grid">
-      <div class="category-card" data-difficulty="beginner" onclick="game.selectCategory('beginner')">
-        <div class="category-icon">&#127793;</div>
+      <div class="category-card" data-difficulty="beginner" role="button" tabindex="0" onclick="game.selectCategory('beginner')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();game.selectCategory('beginner')}" aria-label="Beginner Bugs — Simple code, big clues!">
+        <div class="category-icon" aria-hidden="true">&#127793;</div>
         <h3>Beginner Bugs</h3>
         <p>Simple code, big clues!</p>
-        <div class="category-stars" id="beginner-stars"></div>
-        <div class="category-progress" id="beginner-progress"></div>
+        <div class="category-stars" id="beginner-stars" aria-label="Stars earned"></div>
+        <div class="category-progress" id="beginner-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
       </div>
-      <div class="category-card" data-difficulty="intermediate" onclick="game.selectCategory('intermediate')">
-        <div class="category-icon">&#127775;</div>
+      <div class="category-card" data-difficulty="intermediate" role="button" tabindex="0" onclick="game.selectCategory('intermediate')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();game.selectCategory('intermediate')}" aria-label="Tricky Troubles — Think carefully...">
+        <div class="category-icon" aria-hidden="true">&#127775;</div>
         <h3>Tricky Troubles</h3>
         <p>Think carefully...</p>
-        <div class="category-stars" id="intermediate-stars"></div>
-        <div class="category-progress" id="intermediate-progress"></div>
+        <div class="category-stars" id="intermediate-stars" aria-label="Stars earned"></div>
+        <div class="category-progress" id="intermediate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
       </div>
-      <div class="category-card" data-difficulty="advanced" onclick="game.selectCategory('advanced')">
-        <div class="category-icon">&#128640;</div>
+      <div class="category-card" data-difficulty="advanced" role="button" tabindex="0" onclick="game.selectCategory('advanced')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();game.selectCategory('advanced')}" aria-label="Expert Errors — Only the sharpest eyes!">
+        <div class="category-icon" aria-hidden="true">&#128640;</div>
         <h3>Expert Errors</h3>
         <p>Only the sharpest eyes!</p>
-        <div class="category-stars" id="advanced-stars"></div>
-        <div class="category-progress" id="advanced-progress"></div>
+        <div class="category-stars" id="advanced-stars" aria-label="Stars earned"></div>
+        <div class="category-progress" id="advanced-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
       </div>
     </div>
   </div>
@@ -84,7 +84,7 @@
   <!-- ===== LEVEL SELECT SCREEN ===== -->
   <div id="level-screen" class="screen">
     <div class="screen-header">
-      <button class="btn btn-back" onclick="game.showScreen('category-screen')">&#8592;</button>
+      <button class="btn btn-back" onclick="game.showScreen('category-screen')" aria-label="Go back to categories">&#8592;</button>
       <h2 id="level-screen-title">Select Level</h2>
       <div class="header-spacer"></div>
     </div>
@@ -94,15 +94,15 @@
   <!-- ===== GAME SCREEN ===== -->
   <div id="game-screen" class="screen">
     <div class="game-header">
-      <button class="btn btn-back btn-sm" onclick="game.confirmQuit()">&#8592;</button>
+      <button class="btn btn-back btn-sm" onclick="game.confirmQuit()" aria-label="Quit challenge">&#8592;</button>
       <div class="game-info">
-        <div class="hearts" id="hearts"></div>
-        <div class="game-score">
+        <div class="hearts" id="hearts" aria-live="polite" aria-label="Lives remaining"></div>
+        <div class="game-score" aria-live="polite">
           <span class="score-label">Score</span>
           <span class="score-value" id="score-value">0</span>
         </div>
-        <div class="streak-display" id="streak-display">
-          <span class="streak-fire">&#128293;</span>
+        <div class="streak-display" id="streak-display" aria-live="polite">
+          <span class="streak-fire" aria-hidden="true">&#128293;</span>
           <span class="streak-count" id="streak-count">0</span>
         </div>
       </div>
@@ -139,7 +139,7 @@
     </div>
 
     <!-- Feedback Overlay -->
-    <div class="feedback-overlay" id="feedback-overlay">
+    <div class="feedback-overlay" id="feedback-overlay" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
       <div class="feedback-card" id="feedback-card">
         <div class="feedback-icon" id="feedback-icon"></div>
         <h3 class="feedback-title" id="feedback-title"></h3>

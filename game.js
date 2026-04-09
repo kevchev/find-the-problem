@@ -1413,8 +1413,19 @@ class Game {
         <span class="line-content">${this.highlightSyntax(line)}</span>
       `;
 
-      if (ch.type === 'spot' && !this.state.answered) {
-        lineEl.onclick = () => this.selectCodeLine(i);
+      if (ch.type === 'spot') {
+        lineEl.setAttribute('role', 'button');
+        lineEl.setAttribute('tabindex', '0');
+        lineEl.setAttribute('aria-label', `Line ${i + 1}: ${line || 'empty line'}`);
+        if (!this.state.answered) {
+          lineEl.onclick = () => this.selectCodeLine(i);
+          lineEl.onkeydown = (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              this.selectCodeLine(i);
+            }
+          };
+        }
       }
 
       editorBody.appendChild(lineEl);
@@ -1751,10 +1762,46 @@ class Game {
     }
 
     overlay.classList.add('show');
+
+    // Focus management: move focus into the overlay
+    const firstBtn = overlay.querySelector('.btn-retry[style*="inline-flex"], .btn-next');
+    if (firstBtn) firstBtn.focus();
+
+    // Focus trap and Escape handler
+    this._overlayKeyHandler = (e) => {
+      if (e.key === 'Escape') {
+        // Escape acts like "Next" to dismiss
+        this.nextChallenge();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = overlay.querySelectorAll('button:not([style*="display:none"]):not([style*="display: none"])');
+        const btns = Array.from(focusable).filter(b => b.offsetParent !== null);
+        if (btns.length === 0) return;
+        const first = btns[0];
+        const last = btns[btns.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', this._overlayKeyHandler);
+  }
+
+  _removeOverlayTrap() {
+    if (this._overlayKeyHandler) {
+      document.removeEventListener('keydown', this._overlayKeyHandler);
+      this._overlayKeyHandler = null;
+    }
   }
 
   // === RETRY CHALLENGE ===
   retryChallenge() {
+    this._removeOverlayTrap();
     document.getElementById('feedback-overlay').classList.remove('show');
     this.state.selectedAnswer = null;
     this.state.answered = false;
@@ -1764,6 +1811,7 @@ class Game {
 
   // === NEXT CHALLENGE ===
   nextChallenge() {
+    this._removeOverlayTrap();
     document.getElementById('feedback-overlay').classList.remove('show');
 
     const d = this.state.selectedDifficulty;
