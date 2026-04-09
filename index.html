@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find the Problem</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+</head>
+<body>
+
+  <!-- ===== HOME SCREEN ===== -->
+  <div id="home-screen" class="screen active">
+    <div class="floating-icons">
+      <span class="float-icon" style="--delay:0s; --x:10%; --y:20%">&lt;/&gt;</span>
+      <span class="float-icon" style="--delay:1.5s; --x:80%; --y:15%">{ }</span>
+      <span class="float-icon" style="--delay:3s; --x:15%; --y:70%">( )</span>
+      <span class="float-icon" style="--delay:0.8s; --x:75%; --y:65%">[ ]</span>
+      <span class="float-icon" style="--delay:2.2s; --x:50%; --y:80%">;</span>
+      <span class="float-icon" style="--delay:4s; --x:85%; --y:40%">#</span>
+      <span class="float-icon" style="--delay:1s; --x:25%; --y:45%">==</span>
+    </div>
+    <div class="home-content">
+      <div class="mascot-container home-mascot">
+        <div class="mascot">
+          <div class="mascot-body">
+            <div class="mascot-eye left"></div>
+            <div class="mascot-eye right"></div>
+            <div class="mascot-mouth"></div>
+          </div>
+          <div class="mascot-magnifier">
+            <div class="magnifier-glass"></div>
+            <div class="magnifier-handle"></div>
+          </div>
+        </div>
+      </div>
+      <h1 class="game-title">
+        <span class="title-find">Find</span>
+        <span class="title-the">the</span>
+        <span class="title-problem">Problem</span>
+      </h1>
+      <p class="game-subtitle">Become a Code Detective!</p>
+      <button class="btn btn-play" onclick="game.startGame()">
+        <span class="btn-icon">&#9654;</span> Play
+      </button>
+      <div class="home-stats" id="home-stats"></div>
+    </div>
+  </div>
+
+  <!-- ===== CATEGORY SCREEN ===== -->
+  <div id="category-screen" class="screen">
+    <div class="screen-header">
+      <button class="btn btn-back" onclick="game.showScreen('home-screen')">&#8592;</button>
+      <h2>Choose Your Challenge</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="category-grid">
+      <div class="category-card" data-difficulty="beginner" onclick="game.selectCategory('beginner')">
+        <div class="category-icon">&#127793;</div>
+        <h3>Beginner Bugs</h3>
+        <p>Simple code, big clues!</p>
+        <div class="category-stars" id="beginner-stars"></div>
+        <div class="category-progress" id="beginner-progress"></div>
+      </div>
+      <div class="category-card" data-difficulty="intermediate" onclick="game.selectCategory('intermediate')">
+        <div class="category-icon">&#127775;</div>
+        <h3>Tricky Troubles</h3>
+        <p>Think carefully...</p>
+        <div class="category-stars" id="intermediate-stars"></div>
+        <div class="category-progress" id="intermediate-progress"></div>
+      </div>
+      <div class="category-card" data-difficulty="advanced" onclick="game.selectCategory('advanced')">
+        <div class="category-icon">&#128640;</div>
+        <h3>Expert Errors</h3>
+        <p>Only the sharpest eyes!</p>
+        <div class="category-stars" id="advanced-stars"></div>
+        <div class="category-progress" id="advanced-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LEVEL SELECT SCREEN ===== -->
+  <div id="level-screen" class="screen">
+    <div class="screen-header">
+      <button class="btn btn-back" onclick="game.showScreen('category-screen')">&#8592;</button>
+      <h2 id="level-screen-title">Select Level</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="level-grid" id="level-grid"></div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="game-screen" class="screen">
+    <div class="game-header">
+      <button class="btn btn-back btn-sm" onclick="game.confirmQuit()">&#8592;</button>
+      <div class="game-info">
+        <div class="hearts" id="hearts"></div>
+        <div class="game-score">
+          <span class="score-label">Score</span>
+          <span class="score-value" id="score-value">0</span>
+        </div>
+        <div class="streak-display" id="streak-display">
+          <span class="streak-fire">&#128293;</span>
+          <span class="streak-count" id="streak-count">0</span>
+        </div>
+      </div>
+      <div class="level-indicator" id="level-indicator">1/10</div>
+    </div>
+
+    <div class="game-body">
+      <div class="challenge-header">
+        <span class="challenge-type-badge" id="challenge-type-badge">Spot the Bug</span>
+        <h3 class="challenge-title" id="challenge-title">Find what's wrong!</h3>
+      </div>
+      <p class="challenge-description" id="challenge-description"></p>
+
+      <div class="code-editor" id="code-editor">
+        <div class="editor-header">
+          <span class="editor-dot red"></span>
+          <span class="editor-dot yellow"></span>
+          <span class="editor-dot green"></span>
+          <span class="editor-filename" id="editor-filename">script.py</span>
+        </div>
+        <div class="editor-body" id="editor-body"></div>
+      </div>
+
+      <div class="options-container" id="options-container"></div>
+
+      <div class="game-actions">
+        <button class="btn btn-hint" id="hint-btn" onclick="game.useHint()">
+          &#128161; Hint <span class="hint-count" id="hint-count">(3)</span>
+        </button>
+        <button class="btn btn-submit" id="submit-btn" onclick="game.submitAnswer()" style="display:none;">
+          Check Answer
+        </button>
+      </div>
+    </div>
+
+    <!-- Feedback Overlay -->
+    <div class="feedback-overlay" id="feedback-overlay">
+      <div class="feedback-card" id="feedback-card">
+        <div class="feedback-icon" id="feedback-icon"></div>
+        <h3 class="feedback-title" id="feedback-title"></h3>
+        <p class="feedback-message" id="feedback-message"></p>
+        <div class="feedback-explanation" id="feedback-explanation"></div>
+        <div class="feedback-buttons">
+          <button class="btn btn-retry" id="feedback-retry-btn" onclick="game.retryChallenge()" style="display:none;">
+            &#128260; Try Again
+          </button>
+          <button class="btn btn-next" id="feedback-next-btn" onclick="game.nextChallenge()">
+            Next &#8594;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESULTS SCREEN ===== -->
+  <div id="results-screen" class="screen">
+    <div class="results-content">
+      <div class="results-mascot">
+        <div class="mascot">
+          <div class="mascot-body celebrating">
+            <div class="mascot-eye left"></div>
+            <div class="mascot-eye right"></div>
+            <div class="mascot-mouth happy"></div>
+          </div>
+        </div>
+      </div>
+      <h2 class="results-title" id="results-title">Great Job!</h2>
+      <div class="results-stars" id="results-stars"></div>
+      <div class="results-stats">
+        <div class="result-stat">
+          <span class="stat-value" id="result-score">0</span>
+          <span class="stat-label">Points</span>
+        </div>
+        <div class="result-stat">
+          <span class="stat-value" id="result-correct">0</span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="result-stat">
+          <span class="stat-value" id="result-streak">0</span>
+          <span class="stat-label">Best Streak</span>
+        </div>
+      </div>
+      <div class="concept-recap" id="concept-recap">
+        <h4>What You Learned</h4>
+        <ul id="concepts-list"></ul>
+      </div>
+      <div class="results-actions">
+        <button class="btn btn-retry" onclick="game.retryCategory()">&#128260; Try Again</button>
+        <button class="btn btn-play" onclick="game.showScreen('category-screen')">More Challenges &#8594;</button>
+      </div>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
